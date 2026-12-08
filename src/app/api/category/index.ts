@@ -1,5 +1,6 @@
 import { requestApi } from '../../../utils/request';
 import { API_KEYS, API_HEADERS } from '../../../utils/apiConfig';
+import { resolveCountry } from '../../../utils/geo';
 
 export const handleCategory = async () => {
 
@@ -16,7 +17,7 @@ export const handleCategory = async () => {
 export const handleCategoryDetail = async (conId: any, lang: any, country: any) => {
 
     return await requestApi({
-        url: `/api/v1/feed/GetCategoryBucket/${API_KEYS.FEED_AUTH}/web/${country || "ZA"}/${lang || 'en'}/${conId}`,
+        url: `/api/v1/feed/GetCategoryBucket/${API_KEYS.FEED_AUTH}/web/${resolveCountry(country)}/${lang || 'en'}/${conId}`,
         method: 'GET',
     });
 };

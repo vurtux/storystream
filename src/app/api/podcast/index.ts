@@ -1,5 +1,6 @@
 import { requestApi } from "../../../utils/request";
 import { API_KEYS, API_HEADERS } from "../../../utils/apiConfig";
+import { resolveCountry } from '../../../utils/geo';
 import {
     getSessionToken,
     isLoggedIn,
@@ -46,7 +47,7 @@ export const handlePodcastPaging = async (params: PodcastPagingProps) => {
     return await storyStreamContent('GetPodcastDetailPaging', {
         podcastId: params.conId,
         page: params.page ?? 1,
-        country: params.country || "ZA",
+        country: resolveCountry(params.country),
         lang: params.lang || "en",
     });
 };
@@ -54,7 +55,7 @@ export const handlePodcastPaging = async (params: PodcastPagingProps) => {
 export const getEpisodeDetail = async (episode_id: number, lang: any, country: any) => {
     return await storyStreamContent('GetEpisodeDetail', {
         episodeId: episode_id,
-        country: country || "ZA",
+        country: resolveCountry(country),
         lang: "pl",
     });
 };

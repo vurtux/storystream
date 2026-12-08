@@ -32,15 +32,22 @@ export const handleLogin = async (payload: loginProps) => {
     });
 };
 export const ValidateMDN = async (payload: mdnProps) => {
-    return await requestApi({
-        url: 'api/v1/storystream/ValidateMDN',
-        method: 'POST',
-        data: payload,
-        headers: {
-            'device-os': API_HEADERS.DEVICE_OS,
-            'API-KEY': API_KEYS.FEED_AUTH,
-        },
-    });
+    try {
+        return await requestApi({
+            url: 'api/v1/storystream/ValidateMDN',
+            method: 'POST',
+            data: payload,
+            headers: {
+                'device-os': API_HEADERS.DEVICE_OS,
+                'API-KEY': API_KEYS.FEED_AUTH,
+            },
+        });
+    } catch (error: any) {
+        if (error?.response?.data) {
+            return error.response.data;
+        }
+        throw error;
+    }
 };
 
 export const handleVerification = async (payload: verifyProps) => {
