@@ -20,28 +20,37 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   const hideNavbarOnRoutes = ['/auth/login', '/auth/verification'];
   const shouldShowNavbar = !hideNavbarOnRoutes.includes(pathname);
 
-  // Initialize user country on app open & conditionally load Tealium for ZA only
+  // Initialize user country on app open & load Tealium for ZA only. ZA, and a first visit
+  // whose country isn't known yet, load it straight away as before multi-country support.
   useEffect(() => {
-    getOrFetchUserCountry().then((country) => {
+    const isZA = (country: string | null) => {
       const normCountry = (country || '').toLowerCase().trim();
-      if (normCountry === 'za' || normCountry === 'south africa') {
-        if (typeof window !== 'undefined' && !document.getElementById('tealium-utag-script')) {
-          (window as any).utag_cfg_ovrd = (window as any).utag_cfg_ovrd || {};
-          (window as any).utag_cfg_ovrd.noview = true;
-          (window as any).utag_data = (window as any).utag_data || {
-            page_name: '',
-            page_type: '',
-            page_title: '',
-            page_url: '',
-          };
+      return normCountry === 'za' || normCountry === 'south africa';
+    };
 
-          const script = document.createElement('script');
-          script.id = 'tealium-utag-script';
-          script.src = 'https://tags.tiqcdn.com/utag/vodafone/za-storystream/prod/utag.js';
-          script.async = true;
-          document.head.appendChild(script);
-        }
-      }
+    const loadTealium = () => {
+      if (document.getElementById('tealium-utag-script')) return;
+      (window as any).utag_cfg_ovrd = (window as any).utag_cfg_ovrd || {};
+      (window as any).utag_cfg_ovrd.noview = true;
+      (window as any).utag_data = (window as any).utag_data || {
+        page_name: '',
+        page_type: '',
+        page_title: '',
+        page_url: '',
+      };
+
+      const script = document.createElement('script');
+      script.id = 'tealium-utag-script';
+      script.src = 'https://tags.tiqcdn.com/utag/vodafone/za-storystream/prod/utag.js';
+      script.async = true;
+      document.head.appendChild(script);
+    };
+
+    const cachedCountry = localStorage.getItem('country');
+    if (!cachedCountry || isZA(cachedCountry)) loadTealium();
+
+    getOrFetchUserCountry().then((country) => {
+      if (isZA(country)) loadTealium();
     });
   }, []);
 

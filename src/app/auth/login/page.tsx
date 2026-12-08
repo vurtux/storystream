@@ -23,6 +23,8 @@ export default function LoginPage() {
   const [isdCode, setIsdCode] = useState("27");
   const [countryCode, setCountryCode] = useState("za");
   const [isLoading, setIsLoading] = useState(false);
+  // South Africa keeps its original login: ZA-only input and the 9-digit number
+  const isZA = countryCode === "za";
 
   useEffect(() => {
     getOrFetchUserCountry().then((c) => {
@@ -39,12 +41,13 @@ export default function LoginPage() {
       return;
     }
 
-    if (mobileNo.length < 6) {
+    // SA numbers are 9 digits without the country code
+    if (mobileNo.length < (isZA ? 9 : 6)) {
       showError("Please enter a valid mobile number");
       return;
     }
 
-    const finalMobileNo = mobileNo;
+    const finalMobileNo = isZA ? mobileNo.slice(-9) : mobileNo;
 
     setIsLoading(true);
 
@@ -260,8 +263,13 @@ export default function LoginPage() {
               Phone Number
             </label>
             <PhoneInput
+              // remount when switching ZA-only <-> all countries; the widget doesn't rebuild its list on prop change
+              key={isZA ? "za" : "intl"}
               country={countryCode.toLowerCase() || undefined}
-              enableSearch={true}
+              onlyCountries={isZA ? ["za"] : undefined}
+              disableDropdown={isZA}
+              disableCountryGuess={isZA}
+              enableSearch={!isZA}
               countryCodeEditable={false}
               containerClass="w-full text-black rounded-md border border-gray-300 focus-within:border-purple-500 shadow-sm"
               inputClass="!w-full !py-2.5 !pl-12 !pr-3 !text-sm !rounded-md !border-none focus:!ring-0"

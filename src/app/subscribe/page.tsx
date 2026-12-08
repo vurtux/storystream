@@ -56,6 +56,12 @@ function SubscriptionClient() {
 
   const searchParams = useSearchParams();
   const fromLogin = searchParams?.get('fromLogin') === 'true';
+  // Country lives in localStorage, so the T&C link is resolved after mount; computing it
+  // during render bakes the server's global fallback into the HTML for ZA users too.
+  const [termsUrl, setTermsUrl] = useState(getPolicyUrls('ZA').termsUrl);
+  useEffect(() => {
+    setTermsUrl(getPolicyUrls().termsUrl);
+  }, []);
   const [mobile, setMobile] = useState<string | null>(null);
 
   useEffect(() => {
@@ -253,7 +259,7 @@ function SubscriptionClient() {
               Subscriptions will be added to your Vodacom Account/Airtime.
             </p>
             <a
-              href={getPolicyUrls().termsUrl}
+              href={termsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-purple-600 text-[11px] underline hover:text-purple-700 font-semibold mt-1 block"
@@ -298,7 +304,7 @@ function SubscriptionClient() {
             <p className="text-[11px] mt-3 text-gray-600 text-center leading-relaxed px-2">
               By continuing, you agree to our{' '}
               <a
-                href={getPolicyUrls().termsUrl}
+                href={termsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-purple-600 underline hover:text-purple-700 font-semibold"
