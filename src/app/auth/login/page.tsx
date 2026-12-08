@@ -11,6 +11,8 @@ import { useEffect, useState } from "react";
 import FingerprintJS from "@fingerprintjs/fingerprintjs";
 import useAuth from "../../../hooks/useAuth";
 import { getOrFetchUserCountry } from "../../../utils/geo";
+import { isValidPhoneNumber, getExampleNumber, type CountryCode } from "libphonenumber-js/mobile";
+import mobileExamples from "libphonenumber-js/mobile/examples";
 
 const RATE_LIMITED_CODE = "429";
 const RATE_LIMITED_MESSAGE = "Too many attempts for this number. Please try again later.";
@@ -23,8 +25,6 @@ export default function LoginPage() {
   const [isdCode, setIsdCode] = useState("27");
   const [countryCode, setCountryCode] = useState("za");
   const [isLoading, setIsLoading] = useState(false);
-  // South Africa keeps its original login: ZA-only input and the 9-digit number
-  const isZA = countryCode === "za";
 
   useEffect(() => {
     getOrFetchUserCountry().then((c) => {
@@ -41,13 +41,20 @@ export default function LoginPage() {
       return;
     }
 
-    // SA numbers are 9 digits without the country code
-    if (mobileNo.length < (isZA ? 9 : 6)) {
-      showError("Please enter a valid mobile number");
+    // a real mobile number for the selected country; SA login numbers are always 9 digits
+    // (the library also accepts some 8-digit SA numbers)
+    const country = countryCode.toUpperCase() as CountryCode;
+    const validForCountry = isValidPhoneNumber(mobileNo, country) &&
+      (country !== "ZA" || mobileNo.length === 9);
+    if (!validForCountry) {
+      const digits = getExampleNumber(country, mobileExamples)?.nationalNumber.length;
+      showError(digits
+        ? `Please enter a valid ${digits}-digit mobile number`
+        : "Please enter a valid mobile number");
       return;
     }
 
-    const finalMobileNo = isZA ? mobileNo.slice(-9) : mobileNo;
+    const finalMobileNo = mobileNo;
 
     setIsLoading(true);
 
@@ -184,10 +191,11 @@ export default function LoginPage() {
   const handlePhoneChange = (value: string, data: any) => {
     const stdCode = data?.dialCode || "";
 
-    // Remove dialCode from start of value
-    const numberWithoutStd = value.startsWith(stdCode)
+    // Remove dialCode from start of value, then the local trunk 0 (082... -> 82...)
+    const numberWithoutStd = (value.startsWith(stdCode)
       ? value.slice(stdCode.length)
-      : value;
+      : value
+    ).replace(/^0+/, "");
 
     if (stdCode) {
       setIsdCode(stdCode);
@@ -263,13 +271,8 @@ export default function LoginPage() {
               Phone Number
             </label>
             <PhoneInput
-              // remount when switching ZA-only <-> all countries; the widget doesn't rebuild its list on prop change
-              key={isZA ? "za" : "intl"}
               country={countryCode.toLowerCase() || undefined}
-              onlyCountries={isZA ? ["za"] : undefined}
-              disableDropdown={isZA}
-              disableCountryGuess={isZA}
-              enableSearch={!isZA}
+              enableSearch={true}
               countryCodeEditable={false}
               containerClass="w-full text-black rounded-md border border-gray-300 focus-within:border-purple-500 shadow-sm"
               inputClass="!w-full !py-2.5 !pl-12 !pr-3 !text-sm !rounded-md !border-none focus:!ring-0"
