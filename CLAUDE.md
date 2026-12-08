@@ -14,6 +14,7 @@ npx tsc --noEmit -p .    # type check (the build skips type errors, so run this 
 npm audit --omit=dev     # production dependency audit; keep it at 0
 ```
 
+- **Don't run `npm run build` while `npm run dev` is running.** Both write `.next`, and the dev server then serves 500s until it's stopped, `.next` is deleted and it's restarted.
 - **Testing locally:** `localhost:3000` can call the content routes (home, search), but the `/api/v1/storystream/*` routes refuse any origin except storystream.mobi. Book, episode, login and profile pages therefore only fully work on the live site.
 
 ## How it ships
