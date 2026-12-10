@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { MdChevronLeft } from "react-icons/md";
 import { getOrFetchUserCountry } from "../../utils/geo";
-import { showSuccess, showError } from "../../utils/toastService";
 import { getPolicyUrls } from "../../utils/policyUtils";
 
 type Plan = {
@@ -62,7 +61,6 @@ export default function ManageSubscription() {
   const [nextChargeDate, setNextChargeDate] = useState("12 Nov 2025");
 
   const [showPopup, setShowPopup] = useState(false);
-  const [showCancelModal, setShowCancelModal] = useState(false);
 
   // Load User Subscription & Country
   useEffect(() => {
@@ -169,26 +167,6 @@ export default function ManageSubscription() {
     if (now < start) return 0;
     if (now > end) return 1;
     return (now - start) / (end - start);
-  };
-
-  const handleConfirmCancel = () => {
-    try {
-      setIsSubscribed(false);
-      const stored = JSON.parse(localStorage.getItem("loginData") || "{}");
-      if (stored.vipInfo) stored.vipInfo.isActive = 0;
-      if (stored.profile) stored.profile.vip = 0;
-      localStorage.setItem("loginData", JSON.stringify(stored));
-      localStorage.setItem("isSubscribed", "false");
-
-      showSuccess("Successfully unsubscribed.");
-      setShowCancelModal(false);
-      setTimeout(() => {
-        router.back();
-      }, 800);
-    } catch (err) {
-      console.error(err);
-      showError("Unable to unsubscribe.");
-    }
   };
 
   const isZA = country.toUpperCase() === "ZA";
@@ -463,49 +441,15 @@ export default function ManageSubscription() {
               )}
             </div>
 
-            {/* Cancel Button */}
+            {/* CANCEL INSTRUCTION (same as ZA: cancellation goes through Vodacom) */}
             {isActive && (
-              <div className="mt-6 pt-4 border-t border-gray-100">
-                <button
-                  onClick={() => setShowCancelModal(true)}
-                  className="text-pink-600 hover:text-pink-700 font-bold text-sm flex items-center space-x-1 cursor-pointer transition active:scale-98"
-                >
-                  <span>Cancel Subscription ?</span>
-                  <span>&gt;</span>
-                </button>
+              <div className="mt-6 bg-red-100 text-red-700 font-semibold p-4 rounded-xl text-center text-sm">
+                To Cancel dial <span className="font-bold">*135*997#</span>
               </div>
             )}
           </div>
         )}
       </div>
-
-      {/* Cancel Confirmation Modal */}
-      {showCancelModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-          <div className="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">
-              Cancel Subscription
-            </h3>
-            <p className="text-sm text-gray-600 mb-6 leading-relaxed">
-              Are you sure you want to cancel your subscription?
-            </p>
-            <div className="flex space-x-3">
-              <button
-                onClick={() => setShowCancelModal(false)}
-                className="flex-1 py-2.5 px-4 rounded-xl border border-gray-300 font-semibold text-gray-700 hover:bg-gray-50 transition cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleConfirmCancel}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold shadow transition cursor-pointer"
-              >
-                Yes, Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
