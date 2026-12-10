@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { isImageKitUrl } from '../../utils/imageKit';
 import { useEffect, useState } from 'react';
 import { IoArrowBackOutline } from "react-icons/io5";
 import { useRouter } from 'next/navigation';
@@ -64,6 +65,7 @@ export default function SeeAllClient({ heading }: any) {
                             >
                                 <Image
                                     src={item.imgIrl}
+                                    unoptimized={isImageKitUrl(item.imgIrl)}
                                     alt={item.conName || "conName"}
                                     fill
                                     className="object-cover"

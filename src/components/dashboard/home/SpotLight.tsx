@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { isImageKitUrl } from '../../../utils/imageKit';
 import React, { useEffect, useState } from 'react';
 import { Play, MoreHorizontal, Download, List } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -69,6 +70,7 @@ const SpotLight = ({ data }: { data: SpotlightBlock }) => {
                 <div className="flex gap-4 items-center bg-white rounded-xl shadow p-4">
                     <Image
                         src={data.contents[0]?.imgIrl || '/images/playListImage.png'}
+                        unoptimized={isImageKitUrl(data.contents[0]?.imgIrl || '/images/playListImage.png')}
                         alt={data.contents[0]?.conName || 'Spotlight'}
                         width={200}
                         height={200}

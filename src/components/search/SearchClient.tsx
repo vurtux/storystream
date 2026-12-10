@@ -1,6 +1,7 @@
 'use client'
 import { FaPlay, FaEllipsisV } from "react-icons/fa";
 import Image from "next/image";
+import { isImageKitUrl } from "../../utils/imageKit";
 import { useEffect, useState } from "react";
 import { Mic, X } from "lucide-react";
 import { HiOutlineDotsCircleHorizontal } from "react-icons/hi";
@@ -229,6 +230,7 @@ export default function SearchClient() {
                                     <Image
                                         key={author.conId}
                                         src={author.imgIrl}
+                                        unoptimized={isImageKitUrl(author.imgIrl)}
                                         width={150}
                                         height={150}
                                         alt="Author"
@@ -271,6 +273,7 @@ export default function SearchClient() {
                                     <div key={podcast.conId} className="flex items-center gap-4">
                                         <Image
                                             src={podcast.imgIrl}
+                                            unoptimized={isImageKitUrl(podcast.imgIrl)}
                                             width={150}
                                             height={150}
                                             alt="Podcast"

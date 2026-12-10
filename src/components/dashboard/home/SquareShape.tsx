@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { isImageKitUrl } from "../../../utils/imageKit";
 import React from "react";
 import useDashboard from "../../../hooks/useDashboard";
 import { useRouter } from "next/navigation";
@@ -137,6 +138,7 @@ const SquareShape = ({ data }: { data: SquareBlock }) => {
                 {item.imgIrl ? (
                   <Image
                     src={item.imgIrl}
+                    unoptimized={isImageKitUrl(item.imgIrl)}
                     alt={item.conName || "squareshape"}
                     width={150}
                     height={150}

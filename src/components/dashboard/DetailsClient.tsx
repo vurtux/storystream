@@ -15,6 +15,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import Image from "next/image";
+import { isImageKitUrl } from "../../utils/imageKit";
 import { useRouter, usePathname } from "next/navigation";
 import useDashboard from "../../hooks/useDashboard";
 import { getContentDownloadCheck, handlePodcastPaging } from "../../app/api/podcast";
@@ -517,6 +518,7 @@ const DetailsClient = ({ conId, title }: any) => {
           <>
             <Image
               src={podcastData.img_local_uri}
+              unoptimized={isImageKitUrl(podcastData.img_local_uri)}
               alt="Podcast Cover"
               height={400}
               width={428}

@@ -3,6 +3,7 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { FaPause, FaPlay } from 'react-icons/fa';
 import Image from 'next/image';
+import { isImageKitUrl } from '../../utils/imageKit';
 import { useAudio } from '../../hooks/useAudio';
 import { useEffect, useState } from 'react';
 import useDashboard from '../../hooks/useDashboard';
@@ -60,6 +61,7 @@ const NowPlaying = () => {
                 <div className="relative w-12 h-12 rounded-lg overflow-hidden">
                     <Image
                         src={episodeData?.img_local_uri || '/images/download.png'}
+                        unoptimized={isImageKitUrl(episodeData?.img_local_uri || '/images/download.png')}
                         alt={episodeData?.title || "playicon"}
                         fill
                         sizes="48px"

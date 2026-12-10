@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { BiCategory } from 'react-icons/bi';
 import { handleCategory, handleCategoryDetail } from '../../api/category';
 import Image from 'next/image';
+import { isImageKitUrl } from '../../../utils/imageKit';
 import { useRouter } from 'next/navigation';
 import { showError } from '../../../utils/toastService';
 import slugify from 'slugify';
@@ -72,6 +73,7 @@ export default function CategoryGrid() {
                                 fill 
                                 sizes="(max-width: 768px) 50vw, 33vw"
                                 src={category?.imgIrl} 
+                                unoptimized={isImageKitUrl(category?.imgIrl)}
                                 alt={category?.conName || "category"} 
                                 className="object-cover w-full h-full rounded-2xl"
                             />
@@ -104,6 +106,7 @@ export default function CategoryGrid() {
                                 fill 
                                 sizes="(max-width: 768px) 50vw, 33vw"
                                 src={category?.imgIrl} 
+                                unoptimized={isImageKitUrl(category?.imgIrl)}
                                 alt={category?.conName || "category"} 
                                 className="object-cover w-full h-full rounded-2xl"
                             />

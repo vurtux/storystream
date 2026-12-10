@@ -5,6 +5,7 @@ import { HiOutlineDotsVertical } from "react-icons/hi";
 import { MdArrowBack, MdSpeed } from "react-icons/md";
 import { Clock3, Share2, MoreVertical, Download, CircleCheckBig } from "lucide-react";
 import Image from "next/image";
+import { isImageKitUrl } from "../../utils/imageKit";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Dialog } from "primereact/dialog";
 import useDashboard from "../../hooks/useDashboard";
@@ -435,6 +436,7 @@ export default function PodcastClient({ episode_id, title }: any) {
         {episodeData?.img_local_uri || offlineImgUrl ? (
           <Image
             src={episodeData?.img_local_uri || offlineImgUrl}
+            unoptimized={isImageKitUrl(episodeData?.img_local_uri || offlineImgUrl)}
             alt="Podcast Cover"
             height={400}
             width={1000}

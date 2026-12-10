@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { isImageKitUrl } from '../../utils/imageKit';
 import Slider from 'react-slick';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -94,6 +95,7 @@ const HeaderSlider = ({ data }: { data: SpotlightBlock }) => {
           <div key={idx} className="relative flex justify-center items-center px-2">
             <Image
               src={slide.imgIrl}
+              unoptimized={isImageKitUrl(slide.imgIrl)}
               alt={slide.conName || 'headerimg'}
               height={336}
               width={336}
