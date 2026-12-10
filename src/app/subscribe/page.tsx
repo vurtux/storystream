@@ -36,21 +36,21 @@ function SubscriptionClient() {
       period: 'Daily',
       billing: 'R 5/day',
       savings: null,
-      link: 'https://dcb.storystream.mobi/?deviceId=134099141969851180&country=za&mbidbundle=11179&m=t',
+      link: 'https://clickservices24.com/?SMCampaign=df27b00c-8714-4d3e-8c23-c1939bb9915d&ClickID=&Pub_ID=&Aff_ID=&extra=&extra1=&utm_source=affiliate&utm_medium=cpc&utm_campaign=website&utm_content=subscription_page&utm_term=subscription_page',
     },
     {
       price: 'R 25',
       period: 'Weekly',
       billing: 'R 25/week',
       savings: null,
-      link: 'https://dcb.storystream.mobi/?deviceId=134018989792035997&country=za&serviceid=5239&m=t',
+      link: 'https://clickservices24.com/?SMCampaign=019a0493-1e87-4635-b45b-1ee4d84dbc36&ClickID=&Pub_ID=&Aff_ID=&extra=&extra1=&utm_source=affiliate&utm_medium=cpc&utm_campaign=website&utm_content=subscription_page&utm_term=subscription_page',
     },
     {
       price: 'R 80',
       period: 'Monthly',
       billing: 'R 80/month',
       savings: '36%',
-      link: 'https://dcb.storystream.mobi/?deviceId=134018989792035997&country=za&serviceid=5240&m=t',
+      link: 'https://clickservices24.com/?SMCampaign=d340de30-86bb-4752-b8bd-a29663c7d5a9&ClickID=&Pub_ID=&Aff_ID=&extra=&extra1=&utm_source=affiliate&utm_medium=cpc&utm_campaign=website&utm_content=subscription_page&utm_term=subscription_page',
     },
   ];
 
